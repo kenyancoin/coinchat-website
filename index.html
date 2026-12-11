@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CoinChat — FC Mobile, CODM &amp; Gamer Super-App</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://js.paystack.co/v2/inline.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@600;700&family=Space+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Space Grotesk', sans-serif;
+      background-color: #05080f;
+    }
+    h1, h2, h3, .font-esports {
+      font-family: 'Chakra Petch', sans-serif;
+    }
+    .pitch-grid {
+      background-image:
+        linear-gradient(to right, rgba(0, 255, 135, 0.05) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 255, 135, 0.05) 1px, transparent 1px);
+      background-size: 48px 48px;
+    }
+    .neon-btn {
+      position: relative;
+      overflow: hidden;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .neon-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 0 28px rgba(0, 255, 135, 0.45);
+    }
+    @keyframes floatCard {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-8px); }
+    }
+    .float-slow { animation: floatCard 4.5s ease-in-out infinite; }
+  </style>
+</head>
+<body class="text-slate-100 antialiased pitch-grid selection:bg-[#00ff87] selection:text-slate-950">
+
+  <!-- Ambient Stadium Spotlights -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0">
+    <div class="absolute -top-48 left-1/4 w-[550px] h-[550px] bg-[#00ff87]/12 rounded-full blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-32 w-[450px] h-[450px] bg-amber-400/12 rounded-full blur-[130px]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="relative z-20 border-b border-white/10 bg-[#05080f]/80 backdrop-blur-xl sticky top-0">
+    <div class="max-w-6xl mx-auto px-5 py-4 flex items-center justify-between gap-4">
+      <a href="#" class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-[#00ff87] to-amber-400 flex items-center justify-center shadow-lg shadow-[#00ff87]/25 font-black text-slate-950 text-xl font-esports">
+          C
+        </div>
+        <div>
+          <span class="text-2xl font-bold tracking-wider font-esports text-white">
+            COIN<span class="text-[#00ff87]">CHAT</span>
+          </span>
+          <span class="hidden sm:inline-block ml-2 text-[10px] px-2 py-0.5 rounded bg-amber-400/15 border border-amber-400/30 text-amber-400 font-bold uppercase">
+            FC 26/27 Ready
+          </span>
+        </div>
+      </a>
+
+      <nav class="hidden md:flex items-center gap-6 text-sm font-semibold text-slate-300">
+        <a href="#trailers" class="hover:text-[#00ff87] transition">Video Ads</a>
+        <a href="#features" class="hover:text-[#00ff87] transition">Features</a>
+        <a href="#support" class="hover:text-[#00ff87] transition">Contact</a>
+      </nav>
+
+      <div class="flex items-center gap-2.5">
+        <button
+          onclick="openPaystackModal()"
+          class="px-4 py-2 rounded-xl bg-amber-400/15 border border-amber-400/50 text-amber-300 hover:bg-amber-400 hover:text-slate-950 text-xs sm:text-sm font-bold transition cursor-pointer"
+        >
+          💛 Support Forum (KES 100)
+        </button>
+        <a
+          href="#download"
+          class="hidden sm:inline-flex px-4 py-2 rounded-xl bg-[#00ff87] text-slate-950 font-bold text-sm hover:brightness-110 transition"
+        >
+          Download
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="relative z-10 max-w-6xl mx-auto px-5 pt-12 pb-16 grid lg:grid-cols-12 gap-10 items-center">
+    <div class="lg:col-span-6 space-y-6">
+      <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#00ff87]/10 border border-[#00ff87]/30 text-[#00ff87] text-xs font-bold tracking-widest uppercase">
+        <span class="w-2 h-2 rounded-full bg-[#00ff87] animate-ping"></span>
+        Next-Gen Gamer Hub • Free Forever
+      </div>
+
+      <h1 class="text-4xl sm:text-6xl font-bold leading-[1.05] tracking-tight uppercase">
+        Squad Up. <span class="text-[#00ff87]">Go Live.</span><br />
+        Win <span class="text-amber-400">Everything.</span>
+      </h1>
+
+      <p class="text-slate-300 text-base sm:text-lg leading-relaxed">
+        Built with a sleek <b class="text-white">FC Mobile Neon</b> &amp; tactical esports design. Chat like WhatsApp, share Instagram camera stories &amp; highlights, grab daily <b class="text-[#00ff87]">redeem codes</b>, call your squad for free, and dominate tournaments.
+      </p>
+
+      <!-- Cool Download + Support Buttons (GitHub Releases) -->
+      <div id="download" class="flex flex-wrap gap-3.5 pt-2">
+        <a
+          href="https://github.com/kenyancoin/coinchat-website/releases/download/v1.0/CoinChat.apk"
+          class="neon-btn px-6 py-4 rounded-2xl bg-gradient-to-r from-[#00ff87] to-emerald-400 text-slate-950 font-bold flex items-center gap-3 shadow-lg shadow-[#00ff87]/20"
+        >
+          <svg class="w-6 h-6" fill="currentColor" viewBox="0 0 24 24"><path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85a.637.637 0 0 0-.83.22l-1.88 3.24a11.43 11.43 0 0 0-8.94 0L5.65 5.67a.643.643 0 0 0-.87-.2c-.28.18-.37.54-.22.83L6.4 9.48A10.78 10.78 0 0 0 1 18h22a10.78 10.78 0 0 0-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/></svg>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider opacity-80 leading-none">Mobile App</div>
+            <div class="text-base font-extrabold">Download Android .APK</div>
+          </div>
+        </a>
+
+        <a
+          href="https://github.com/kenyancoin/coinchat-website/releases/download/v1.0/CoinChat-Setup.exe"
+          class="neon-btn px-6 py-4 rounded-2xl bg-[#0d1424] border border-slate-700 hover:border-[#00ff87] text-white font-bold flex items-center gap-3"
+        >
+          <svg class="w-6 h-6 text-sky-400" fill="currentColor" viewBox="0 0 24 24"><path d="M0 3.449L9.75 2.1v9.451H0m10.949-9.602L24 0v11.4H10.949M0 12.6h9.75v9.451L0 20.699M10.949 12.6H24V24l-12.9-1.801"/></svg>
+          <div>
+            <div class="text-[10px] uppercase tracking-wider text-slate-400 leading-none">Windows PC</div>
+            <div class="text-base font-extrabold">Download .EXE App</div>
+          </div>
+        </a>
+
+        <button
+          onclick="openPaystackModal()"
+          class="neon-btn px-6 py-4 rounded-2xl bg-gradient-to-r from-amber-400 to-orange-500 text-slate-950 font-bold flex items-center gap-2.5 cursor-pointer shadow-lg shadow-amber-500/20"
+        >
+          <span class="text-xl">💎</span>
+          <div class="text-left">
+            <div class="text-[10px] uppercase tracking-wider opacity-80 leading-none">Support Forum</div>
+            <div class="text-base font-extrabold">Contribute KES 100 / $1</div>
+          </div>
+        </button>
+      </div>
+
+      <!-- Game Chips -->
+      <div class="flex flex-wrap gap-2 pt-2">
+        <span class="px-3 py-1 rounded-lg bg-[#0d1424] border border-[#00ff87]/30 text-[#00ff87] text-xs font-bold">⚽ FC Mobile</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1424] border border-white/10 text-slate-200 text-xs font-bold">🎯 COD Mobile</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1424] border border-white/10 text-slate-200 text-xs font-bold">🔫 Blood Strike</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1424] border border-white/10 text-slate-200 text-xs font-bold">🪂 PUBG Mobile</span>
+        <span class="px-3 py-1 rounded-lg bg-[#0d1424] border border-white/10 text-slate-200 text-xs font-bold">🔥 Free Fire</span>
+      </div>
+    </div>
+
+    <!-- Video Advert Showcase -->
+    <div id="trailers" class="lg:col-span-6 float-slow">
+      <div class="bg-[#0b1120]/90 border border-[#00ff87]/30 rounded-3xl p-3.5 shadow-2xl shadow-[#00ff87]/10">
+        <div class="flex items-center justify-between px-3 py-2">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-500 animate-pulse"></span>
+            <span id="ad-title" class="text-xs font-bold text-[#00ff87] uppercase tracking-wider font-esports">
+              Official Trailer • FC Mobile &amp; Squad Chat
+            </span>
+          </div>
+          <span class="text-[10px] px-2 py-0.5 rounded bg-white/10 text-slate-300 font-bold">HD VIDEO AD</span>
+        </div>
+
+        <div class="aspect-video w-full rounded-2xl overflow-hidden bg-black relative border border-white/10">
+          <video
+            id="promo-video"
+            src="./videos/ad1.mp4"
+            autoplay
+            muted
+            loop
+            playsinline
+            controls
+            onerror="this.style.display='none'; document.getElementById('video-fallback').style.display='flex';"
+            class="w-full h-full object-cover"
+          ></video>
+
+          <div id="video-fallback" style="display:none" class="absolute inset-0 bg-gradient-to-br from-[#06151a] via-[#070b14] to-[#1a1205] flex-col items-center justify-center p-6 text-center space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#00ff87] to-amber-400 flex items-center justify-center text-slate-950 font-black text-3xl font-esports shadow-lg">
+              C
+            </div>
+            <h3 class="text-xl font-bold text-white uppercase">CoinChat Video Ad Theater</h3>
+            <p class="text-xs text-slate-300 max-w-sm">
+              Drop your screen-recorded trailers as <code class="text-[#00ff87]">ad1.mp4</code>, <code class="text-[#00ff87]">ad2.mp4</code>, <code class="text-[#00ff87]">ad3.mp4</code> inside <code class="text-amber-400">videos/</code>!
+            </p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2 mt-3">
+          <button onclick="switchAd('./videos/ad1.mp4', 'Ad 1 • Squad Chat & Calls')" class="py-2.5 px-2 rounded-xl bg-[#05080f] hover:bg-[#00ff87]/15 border border-white/10 hover:border-[#00ff87] text-xs font-bold text-slate-200 transition cursor-pointer">
+            ▶ 1. Squad Chat
+          </button>
+          <button onclick="switchAd('./videos/ad2.mp4', 'Ad 2 • Camera & Highlights')" class="py-2.5 px-2 rounded-xl bg-[#05080f] hover:bg-[#00ff87]/15 border border-white/10 hover:border-[#00ff87] text-xs font-bold text-slate-200 transition cursor-pointer">
+            ▶ 2. Camera &amp; Reels
+          </button>
+          <button onclick="switchAd('./videos/ad3.mp4', 'Ad 3 • FC & Tournaments')" class="py-2.5 px-2 rounded-xl bg-[#05080f] hover:bg-[#00ff87]/15 border border-white/10 hover:border-[#00ff87] text-xs font-bold text-slate-200 transition cursor-pointer">
+            ▶ 3. Tournaments
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features Bento Grid -->
+  <section id="features" class="relative z-10 max-w-6xl mx-auto px-5 py-16 border-t border-white/10">
+    <div class="text-center mb-12">
+      <span class="text-xs font-bold uppercase tracking-widest text-[#00ff87]">Built for Champions</span>
+      <h2 class="text-3xl sm:text-4xl font-bold text-white mt-1 uppercase">Why Gamers Switch to CoinChat</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="bg-[#0b1120] border border-white/10 hover:border-[#00ff87]/50 transition rounded-2xl p-6 space-y-2.5">
+        <div class="text-3xl">📢</div>
+        <h3 class="font-bold text-white text-xl uppercase">Live Redeem Codes &amp; Updates</h3>
+        <p class="text-sm text-slate-400">Official Admin announcements drop new FC Mobile, CODM, and Free Fire redeem codes with 1-tap copy.</p>
+      </div>
+      <div class="bg-[#0b1120] border border-white/10 hover:border-[#00ff87]/50 transition rounded-2xl p-6 space-y-2.5">
+        <div class="text-3xl">🎙️</div>
+        <h3 class="font-bold text-white text-xl uppercase">Chats, Voice Notes &amp; Calls</h3>
+        <p class="text-sm text-slate-400">WhatsApp-style DMs, squad groups, voice notes, and 100% free live voice &amp; video calls.</p>
+      </div>
+      <div class="bg-[#0b1120] border border-white/10 hover:border-[#00ff87]/50 transition rounded-2xl p-6 space-y-2.5">
+        <div class="text-3xl">📸</div>
+        <h3 class="font-bold text-white text-xl uppercase">Instagram Camera &amp; Profile</h3>
+        <p class="text-sm text-slate-400">Live camera stories, profile highlights, saved clips, country flags, and custom app themes &amp; fonts.</p>
+      </div>
+      <div class="bg-[#0b1120] border border-white/10 hover:border-[#00ff87]/50 transition rounded-2xl p-6 space-y-2.5">
+        <div class="text-3xl">🪪</div>
+        <h3 class="font-bold text-white text-xl uppercase">Multi-Game UID Showcase</h3>
+        <p class="text-sm text-slate-400">Select 3, 5, or all games you play and display all your in-game usernames and UIDs right on your profile.</p>
+      </div>
+      <div class="bg-[#0b1120] border border-white/10 hover:border-[#00ff87]/50 transition rounded-2xl p-6 space-y-2.5">
+        <div class="text-3xl">🏆</div>
+        <h3 class="font-bold text-white text-xl uppercase">Tournaments &amp; Brackets</h3>
+        <p class="text-sm text-slate-400">Host community cups, recruit squads, and compete for bragging rights or prizes.</p>
+      </div>
+      <div class="bg-[#0b1120] border border-white/10 hover:border-[#00ff87]/50 transition rounded-2xl p-6 space-y-2.5">
+        <div class="text-3xl">📺</div>
+        <h3 class="font-bold text-white text-xl uppercase">Live Gameplay Arena</h3>
+        <p class="text-sm text-slate-400">Link your YouTube, Twitch, or Kick live stream directly inside CoinChat for your followers.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact & Support Hub -->
+  <section id="support" class="relative z-10 max-w-5xl mx-auto px-5 py-14">
+    <div class="bg-gradient-to-br from-[#0d1628] to-[#080d17] border border-[#00ff87]/30 rounded-3xl p-8 sm:p-10 grid md:grid-cols-2 gap-8 items-center">
+      <div class="space-y-4">
+        <span class="text-xs font-bold uppercase tracking-widest text-amber-400">CoinTechKE Official Support</span>
+        <h2 class="text-3xl font-bold text-white uppercase">Need Help or Want to Support CoinChat?</h2>
+        <p class="text-sm text-slate-300 leading-relaxed">
+          CoinChat is free for all gamers. Contribute <b class="text-amber-400">KES 100 ($1)</b> via Paystack (M-Pesa / Card) to help keep our servers &amp; tournaments running, or contact our team directly!
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <button
+            onclick="openPaystackModal()"
+            class="px-5 py-3 rounded-xl bg-amber-400 text-slate-950 font-extrabold text-sm hover:brightness-110 cursor-pointer"
+          >
+            💛 Support Forum (KES 100 / $1)
+          </button>
+          <a
+            href="https://wa.me/254745453169"
+            target="_blank"
+            class="px-5 py-3 rounded-xl bg-emerald-500/15 border border-emerald-500/40 text-emerald-400 font-bold text-sm hover:bg-emerald-500/25"
+          >
+            💬 WhatsApp Admin
+          </a>
+        </div>
+      </div>
+
+      <div class="bg-[#05080f]/80 border border-white/10 rounded-2xl p-6 space-y-4">
+        <div>
+          <p class="text-xs text-slate-400 uppercase font-bold">Phone / WhatsApp Support</p>
+          <a href="tel:+254745453169" class="text-lg font-bold text-[#00ff87] hover:underline">
+            0745 453 169 (+254 745 453 169)
+          </a>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase font-bold">Official Email</p>
+          <a href="mailto:cointechke@gmail.com" class="text-lg font-bold text-white hover:text-amber-400">
+            cointechke@gmail.com
+          </a>
+        </div>
+        <div>
+          <p class="text-xs text-slate-400 uppercase font-bold">Location</p>
+          <p class="text-sm text-slate-200 font-semibold">🇰🇪 Kenya • Serving Global Mobile Gamers</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="relative z-10 text-center py-8 text-xs text-slate-500 border-t border-white/10">
+    © 2026 CoinChat by CoinTechKE • Contact: 0745453169 • cointechke@gmail.com
+  </footer>
+
+  <!-- Paystack Support Contribution Modal -->
+  <div id="paystack-modal" class="hidden fixed inset-0 bg-black/85 z-50 flex items-center justify-center p-4">
+    <div class="w-full max-w-md bg-[#0d1424] border border-amber-400/40 rounded-3xl p-6 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <h3 class="text-xl font-bold text-white uppercase font-esports">Support CoinChat Forum</h3>
+        <button onclick="closePaystackModal()" class="text-slate-400 hover:text-white text-xl cursor-pointer">✕</button>
+      </div>
+      <p class="text-xs text-slate-300">
+        Your contribution keeps CoinChat ad-free, fast, and fuels community tournaments!
+      </p>
+
+      <div class="grid grid-cols-2 gap-2.5">
+        <button id="cur-kes" onclick="selectCurrency('KES')" class="py-2.5 rounded-xl border-2 border-[#00ff87] bg-[#00ff87]/15 text-[#00ff87] font-bold text-sm cursor-pointer">
+          🇰🇪 KES 100
+        </button>
+        <button id="cur-usd" onclick="selectCurrency('USD')" class="py-2.5 rounded-xl border border-white/15 bg-[#05080f] text-slate-300 font-bold text-sm cursor-pointer">
+          🌎 $1 USD
+        </button>
+      </div>
+
+      <input
+        id="donor-email"
+        type="email"
+        placeholder="Your Email (for Paystack receipt)"
+        class="w-full px-4 py-3 rounded-xl bg-[#05080f] border border-white/15 text-sm text-white focus:outline-none focus:border-[#00ff87]"
+      />
+
+      <button
+        onclick="payWithPaystack()"
+        class="w-full py-3.5 rounded-xl bg-gradient-to-r from-[#00ff87] to-amber-400 text-slate-950 font-black text-sm hover:brightness-110 cursor-pointer"
+      >
+        Pay Now with Paystack (M-Pesa / Card)
+      </button>
+      <p id="paystack-msg" class="text-xs text-center text-amber-300 hidden"></p>
+    </div>
+  </div>
+
+  <!-- Bottom-Right Floating Feedback Chat Button -->
+  <div class="fixed bottom-5 right-5 z-50">
+    <div id="feedback-box" class="hidden mb-3 w-80 bg-[#0d1424] border border-[#00ff87]/40 rounded-2xl shadow-2xl overflow-hidden">
+      <div class="p-3.5 bg-gradient-to-r from-[#00ff87] to-emerald-400 text-slate-950 flex items-center justify-between">
+        <div>
+          <p class="font-extrabold text-sm">CoinChat Feedback &amp; Help</p>
+          <p class="text-[10px] font-bold opacity-80">Replies go straight to Admin</p>
+        </div>
+        <button onclick="toggleFeedback()" class="font-bold text-lg cursor-pointer">✕</button>
+      </div>
+      <form onsubmit="sendFeedback(event)" class="p-4 space-y-2.5">
+        <input id="fb-name" type="text" required placeholder="Your Name / Gamer Tag" class="w-full px-3 py-2 rounded-xl bg-[#05080f] border border-white/10 text-xs text-white" />
+        <input id="fb-contact" type="text" placeholder="Email or Phone (optional)" class="w-full px-3 py-2 rounded-xl bg-[#05080f] border border-white/10 text-xs text-white" />
+        <textarea id="fb-message" rows="3" required placeholder="Share feedback, report a bug, or ask anything..." class="w-full px-3 py-2 rounded-xl bg-[#05080f] border border-white/10 text-xs text-white resize-none"></textarea>
+        <button id="fb-submit" type="submit" class="w-full py-2.5 rounded-xl bg-[#00ff87] text-slate-950 font-extrabold text-xs cursor-pointer">
+          Send Feedback
+        </button>
+        <p id="fb-status" class="text-[11px] text-center text-emerald-400 hidden"></p>
+        <div class="pt-1 text-center text-[10px] text-slate-400">
+          Or WhatsApp: <a href="https://wa.me/254745453169" target="_blank" class="text-[#00ff87] underline">0745453169</a>
+        </div>
+      </form>
+    </div>
+
+    <button
+      onclick="toggleFeedback()"
+      class="w-14 h-14 rounded-full bg-gradient-to-br from-[#00ff87] to-amber-400 text-slate-950 shadow-xl shadow-[#00ff87]/30 flex items-center justify-center font-black text-2xl hover:scale-110 transition cursor-pointer ml-auto"
+      title="Feedback & Support Chat"
+    >
+      💬
+    </button>
+  </div>
+
+  <script>
+    const SUPABASE_URL = 'https://qqznukylzrrqnvqdyokg.supabase.co'
+    const SUPABASE_ANON_KEY = 'sb_publishable_c9NFrrXaVEJcSOZ2plyMsQ_Cq7OATR8'
+    const PAYSTACK_PUBLIC_KEY = 'pk_live_adf2de925ce018ba852af2f1c72358384dd80657'
+
+    let selectedCurrency = 'KES'
+
+    function switchAd(src, title) {
+      const video = document.getElementById('promo-video')
+      const fallback = document.getElementById('video-fallback')
+      document.getElementById('ad-title').textContent = title
+      fallback.style.display = 'none'
+      video.style.display = 'block'
+      video.src = src
+      video.play().catch(() => {})
+    }
+
+    function openPaystackModal() {
+      document.getElementById('paystack-modal').classList.remove('hidden')
+    }
+    function closePaystackModal() {
+      document.getElementById('paystack-modal').classList.add('hidden')
+    }
+
+    function selectCurrency(cur) {
+      selectedCurrency = cur
+      const kesBtn = document.getElementById('cur-kes')
+      const usdBtn = document.getElementById('cur-usd')
+      if (cur === 'KES') {
+        kesBtn.className = 'py-2.5 rounded-xl border-2 border-[#00ff87] bg-[#00ff87]/15 text-[#00ff87] font-bold text-sm cursor-pointer'
+        usdBtn.className = 'py-2.5 rounded-xl border border-white/15 bg-[#05080f] text-slate-300 font-bold text-sm cursor-pointer'
+      } else {
+        usdBtn.className = 'py-2.5 rounded-xl border-2 border-[#00ff87] bg-[#00ff87]/15 text-[#00ff87] font-bold text-sm cursor-pointer'
+        kesBtn.className = 'py-2.5 rounded-xl border border-white/15 bg-[#05080f] text-slate-300 font-bold text-sm cursor-pointer'
+      }
+    }
+
+    function payWithPaystack() {
+      const email = document.getElementById('donor-email').value.trim()
+      const msg = document.getElementById('paystack-msg')
+      if (!email) {
+        msg.textContent = 'Please enter your email first!'
+        msg.classList.remove('hidden')
+        return
+      }
+      if (!PAYSTACK_PUBLIC_KEY || PAYSTACK_PUBLIC_KEY === 'YOUR_PAYSTACK_PUBLIC_KEY') {
+        msg.innerHTML = 'Add your free Paystack Public Key in index.html! Or send support via M-Pesa/WhatsApp: <b>0745453169</b>'
+        msg.classList.remove('hidden')
+        return
+      }
+      const amountSubunits = selectedCurrency === 'KES' ? 10000 : 100
+      const popup = new PaystackPop()
+      popup.newTransaction({
+        key: PAYSTACK_PUBLIC_KEY,
+        email: email,
+        amount: amountSubunits,
+        currency: selectedCurrency,
+        channels: ['mobile_money', 'card'],
+        onSuccess: (tx) => {
+          msg.textContent = 'Thank you! Contribution received. Ref: ' + tx.reference
+          msg.classList.remove('hidden')
+        },
+        onCancel: () => {
+          msg.textContent = 'Payment cancelled.'
+          msg.classList.remove('hidden')
+        }
+      })
+    }
+
+    function toggleFeedback() {
+      document.getElementById('feedback-box').classList.toggle('hidden')
+    }
+
+    async function sendFeedback(e) {
+      e.preventDefault()
+      const btn = document.getElementById('fb-submit')
+      const status = document.getElementById('fb-status')
+      btn.disabled = true
+      btn.textContent = 'Sending...'
+
+      const payload = {
+        sender_name: document.getElementById('fb-name').value.trim(),
+        sender_contact: document.getElementById('fb-contact').value.trim(),
+        message: document.getElementById('fb-message').value.trim(),
+      }
+
+      try {
+        if (SUPABASE_ANON_KEY.includes('PASTE_YOUR')) {
+          throw new Error('Paste SUPABASE_ANON_KEY in index.html first!')
+        }
+        const res = await fetch(`${SUPABASE_URL}/rest/v1/support_messages`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'apikey': SUPABASE_ANON_KEY,
+            'Authorization': `Bearer ${SUPABASE_ANON_KEY}`,
+          },
+          body: JSON.stringify(payload),
+        })
+        if (!res.ok) throw new Error('Could not send right now.')
+        status.textContent = 'Sent to CoinTechKE Admin! Thank you!'
+        status.classList.remove('hidden')
+        e.target.reset()
+      } catch (err) {
+        status.textContent = err.message + ' (Or WhatsApp 0745453169)'
+        status.classList.remove('hidden')
+      } finally {
+        btn.disabled = false
+        btn.textContent = 'Send Feedback'
+      }
+    }
+  </script>
+</body>
+</html>
